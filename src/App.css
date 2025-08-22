@@ -1,0 +1,243 @@
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  font-family: 'Roboto', sans-serif;
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(190deg, #3b168d, #4e82da, #3fe4be);
+}
+
+/* Main App container */
+.App {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 700px;
+  padding: 4rem;
+  background-color: #1f1b42;
+  border-radius: 15px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  color: #ffffff;
+}
+
+h1 {
+  text-transform: uppercase;
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  font-size: 2.5rem;
+  margin-bottom: 3rem;
+  background: linear-gradient(90deg, #FF5733, #FFC300, #DAF7A6, #33FFBD, #ff33b1);
+  background-clip: text; /* Clip the gradient to the text */
+  -webkit-background-clip: text; /* For WebKit-based browsers */
+  -webkit-text-fill-color: transparent; /* Make the text transparent to show the gradient */
+  color: transparent; /* Fallback for unsupported browsers */
+}
+
+h3 {
+  font-family: Courier New;
+  font-size: 1rem;
+  margin-top: 0rem;
+  margin-bottom: 0rem;
+  color: #63c0eb;
+  font-weight: 600;
+}
+
+/* Input container styles */
+.input-container {
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+
+.textarea-container {
+  position: relative;
+  margin-bottom: 0.3rem;
+}
+
+textarea.url-textarea {
+  width: 100%;
+  height: 100px; /* Fixed height */
+  overflow-y: auto; /* Enable scrolling for overflow */
+  padding: 0.8rem;
+  padding-left: 3.5rem;
+  margin: 0.5rem 0;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  background-color: #ffffff;
+  color: #333;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  resize: none; /* Disable resizing */
+  transition: all 0.3s ease;
+}
+
+/* Attach icon styles */
+.attach-icon {
+  font-size: 25px;
+  color: #db3510;
+  background: linear-gradient(45deg, #c313a9, #0c6bb8a1,#b6c044a1,#1fbae5);
+  padding: 2px;
+  border-radius: 50%;
+  position: absolute;
+  top: 17px;
+  left: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.attach-icon:hover {
+  transform: scale(1.1);
+}
+
+/* Tooltip text for "Attach PDFs" */
+.attach-text {
+  position: absolute;
+  top: 35%;
+  left: 10px;
+  font-size: 0.9rem;
+  color: #d14a15;
+  background-color: #30e5c7a0;
+  padding: 4px 8px;
+  border-radius: 5px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transform: translate(50%);
+}
+
+/* File list styles */
+.file-list {
+  max-height: 100px;
+  overflow-y: auto;
+  background-color: #fff;
+  color: #000;
+  padding: 0.5rem;
+  margin-top: 0.5rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.file-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.3rem 0;
+}
+
+.file-name {
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* Remove file button styles */
+.remove-file {
+  font-size: 0.9rem;
+  color: #f40303;
+  background-color: #000000;
+  border: none;
+  cursor: pointer;
+  padding: 1px;
+  border-radius:3px ;
+}
+
+.remove-file:hover {
+  color: #ffffff;
+}
+
+/* Remove all files button styles */
+.remove-all {
+  margin-top: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  background-color: #b73434;
+  color: #ffffff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.remove-all:hover {
+  background-color: #ff0505;
+}
+
+/* Submit button styles */
+.submit-button {
+  width: 50%;
+  padding: 1rem;
+  font-size: 1.5rem;
+  font-weight: bold;
+  background-color: #1dae29;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.submit-button:hover {
+  background-color: #7ec119;
+}
+
+/* Loading indicator */
+.loading-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 1rem;
+  color: #4cc207;
+}
+
+.spinner {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #08dc39;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Status container */
+.status-container {
+  width: 100%; /* Match the parent container width */
+  text-align: center;
+  margin-top: 1rem; /* Ensure consistent spacing */
+}
+
+.status-container h2 {
+  font-size: 1.3rem;
+  color: #0551f6;
+  margin-bottom: 0.5rem;
+}
+
+.status-container .success {
+  background-color: #e6f9e6;
+  color: #2e7d32;
+  padding: 0.5rem;
+  border-radius: 4px;
+  margin: 0.2rem 0;
+  font-size: 0.9rem;
+}
+
+.status-container .error {
+  background-color: #fdecea;
+  color: #c62828;
+  padding: 0.5rem;
+  border-radius: 4px;
+  margin: 0.2rem 0;
+  font-size: 0.9rem;
+}
